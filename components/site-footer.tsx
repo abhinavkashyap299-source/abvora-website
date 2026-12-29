@@ -4,8 +4,12 @@ const footerLinks = [
   { label: "Categories", href: "/#categories" },
   { label: "Collection", href: "/#products" },
   { label: "Our story", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
   { label: "Shopping bag", href: "/cart" },
+  { label: "Privacy policy", href: "/privacy-policy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Refund policy", href: "/refund-policy" },
+  { label: "Shipping policy", href: "/shipping-policy" },
 ];
 
 export function SiteFooter() {
