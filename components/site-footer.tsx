@@ -4,10 +4,19 @@ import { NewsletterSignup } from "@/components/newsletter-signup";
 const linkClass =
   "block py-1 text-xs text-white/60 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4b47b]";
 
+const footerCategories = [
+  "Home Decor",
+  "Kitchen & Dining",
+  "Bedding & Furnishings",
+  "Bath & Garden",
+  "Men's Apparel",
+  "Gifts",
+];
+
 export function SiteFooter() {
   return (
     <footer className="bg-[#171b17] px-6 py-14 text-white sm:py-16">
-      <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_0.8fr] lg:gap-12">
+      <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_0.8fr_1fr] lg:gap-12">
         <div>
           <Link
             href="/"
@@ -21,78 +30,37 @@ export function SiteFooter() {
           <NewsletterSignup />
         </div>
 
-        <nav aria-label="Categories and best sellers">
+        <nav aria-label="Shop categories">
           <h2 className="text-[10px] font-medium uppercase tracking-[1.5px]">
-            Shop
+            Categories
           </h2>
           <ul className="mt-4 space-y-1">
-            <li>
-              <Link href="/collection#collection-products" className={linkClass}>
-                Men&apos;s Apparel
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/collection#collection-products"
-                className={linkClass}
-              >
-                Polo T-Shirts
-              </Link>
-            </li>
-            <li>
-              <Link href="/collection" className={linkClass}>
-                All Collection
-              </Link>
-            </li>
-            <li>
-              <Link href="/collection#collection-products" className={linkClass}>
-                New Arrivals
-              </Link>
-            </li>
+            {footerCategories.map((category) => (
+              <li key={category}>
+                <Link
+                  href="/collection#collection-products"
+                  className={linkClass}
+                >
+                  {category}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        <nav aria-label="Policies">
+        <nav aria-label="Get in touch">
           <h2 className="text-[10px] font-medium uppercase tracking-[1.5px]">
-            Policies
+            Get in Touch
           </h2>
           <ul className="mt-4 space-y-1">
-            <li>
-              <Link href="/privacy-policy" className={linkClass}>
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className={linkClass}>
-                Terms &amp; Conditions
-              </Link>
-            </li>
-            <li>
-              <Link href="/refund-policy" className={linkClass}>
-                Refund Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/shipping-policy" className={linkClass}>
-                Shipping Policy
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Support">
-          <h2 className="text-[10px] font-medium uppercase tracking-[1.5px]">
-            Support
-          </h2>
-          <ul className="mt-4 space-y-1">
-            <li>
-              <Link href="/#about" className={linkClass}>
-                Our Story
-              </Link>
-            </li>
             <li>
               <Link href="/contact" className={linkClass}>
                 Contact Us
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact?subject=bulk-gifting" className={linkClass}>
+                Bulk &amp; Gifting
               </Link>
             </li>
             <li>
@@ -142,6 +110,34 @@ export function SiteFooter() {
               </svg>
             </span>
           </div>
+        </nav>
+
+        <nav aria-label="Policies">
+          <h2 className="text-[10px] font-medium uppercase tracking-[1.5px]">
+            Policies
+          </h2>
+          <ul className="mt-4 space-y-1">
+            <li>
+              <Link href="/privacy-policy" className={linkClass}>
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className={linkClass}>
+                Terms &amp; Conditions
+              </Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className={linkClass}>
+                Refund Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/shipping-policy" className={linkClass}>
+                Shipping Policy
+              </Link>
+            </li>
+          </ul>
         </nav>
       </div>
       <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-5 text-xs text-white/50">

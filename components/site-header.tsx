@@ -10,6 +10,19 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
+const shopCategories = [
+  "Collection",
+  "Men",
+  "Decor",
+  "Kitchen & Dining",
+  "Bedding",
+  "Furnishings",
+  "Organisers",
+  "Bath",
+  "Garden",
+  "Gifts",
+];
+
 function NavigationLinks() {
   return (
     <div className="hidden items-center gap-5 md:flex lg:gap-8">
@@ -33,23 +46,42 @@ export function SiteHeader() {
         Discover Everyday Essentials at ABVORA
       </div>
       <header className="sticky top-0 z-50 border-b border-[#dedbd2] bg-[#f8f6f1]/95 backdrop-blur">
-        <nav
-          aria-label="Main navigation"
-          className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-10 sm:py-5"
-        >
-          <Link
-            href="/"
-            aria-label="ABVORA home"
-            className="shrink-0 text-lg font-semibold tracking-[3px] sm:text-2xl sm:tracking-[5px]"
+        <div className="mx-auto max-w-7xl px-3 sm:px-10">
+          <nav
+            aria-label="Main navigation"
+            className="flex items-center gap-2 py-3 sm:gap-4 sm:py-5"
           >
-            ABVORA<span className="text-[#ad8950]">.</span>
-          </Link>
-          <NavigationLinks />
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
-            <HeaderActions />
-            <MobileMenuDrawer />
-          </div>
-        </nav>
+            <Link
+              href="/"
+              aria-label="ABVORA home"
+              className="shrink-0 text-lg font-semibold tracking-[3px] sm:text-2xl sm:tracking-[5px]"
+            >
+              ABVORA<span className="text-[#ad8950]">.</span>
+            </Link>
+            <NavigationLinks />
+            <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
+              <HeaderActions />
+              <MobileMenuDrawer />
+            </div>
+          </nav>
+          <nav
+            aria-label="Shop categories"
+            className="overflow-x-auto border-t border-[#dedbd2]"
+          >
+            <ul className="flex w-max min-w-full items-center gap-6 py-3 sm:gap-8">
+              {shopCategories.map((category) => (
+                <li key={category}>
+                  <Link
+                    href="/collection#collection-products"
+                    className="whitespace-nowrap text-[9px] font-medium uppercase tracking-[1.2px] text-[#5f5e56] transition-colors hover:text-[#a1804c] focus-visible:outline-2 focus-visible:outline-[#a1804c] sm:text-[10px]"
+                  >
+                    {category}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </header>
     </>
   );

@@ -25,6 +25,9 @@ export function HeaderActions() {
         product.name,
         product.category,
         product.color,
+        product.material,
+        product.subType,
+        ...(Array.isArray(product.space) ? product.space : [product.space]),
         ...product.variants.map((variant) => variant.sku),
       ]
         .filter(Boolean)
@@ -127,7 +130,7 @@ export function HeaderActions() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search name, category, colour, or SKU"
+                placeholder="Search Wall Decor, Key Holders, Lamps, Polo T-Shirts"
                 className="min-h-12 w-full border-b border-[#a1804c] bg-transparent px-1 text-sm outline-none placeholder:text-[#8b8981]"
               />
             </label>

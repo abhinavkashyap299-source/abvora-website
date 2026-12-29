@@ -108,6 +108,11 @@ export function ProductCard({
           <p className="text-[9px] tracking-[2px] text-[#a1804c]">
             {product.categoryLabel}
           </p>
+          {(product.material ?? product.fabric) && (
+            <p className="mt-1 text-[10px] text-[#77766f]">
+              {product.material ?? product.fabric}
+            </p>
+          )}
           <h3 className="mt-2 text-lg font-medium">
             <Link
               href={`/products/${product.slug}`}
