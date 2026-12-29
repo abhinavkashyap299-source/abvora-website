@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/add-to-cart-button";
@@ -55,12 +56,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </nav>
 
       <div className="grid gap-9 lg:grid-cols-2 lg:gap-16">
-        <div
-          role="img"
-          aria-label={`${product.name} sample product image`}
-          className="relative min-h-[340px] overflow-hidden bg-[#eeece5] sm:min-h-[520px]"
-          style={{ backgroundImage: `url('${product.image}')`, backgroundSize: "cover", backgroundPosition: "center" }}
-        >
+        <div className="relative min-h-[340px] overflow-hidden bg-[#f8f6f1] sm:min-h-[520px]">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            unoptimized
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-contain object-top"
+          />
           <span className="absolute left-4 top-4 bg-[#f8f6f1] px-3 py-2 text-[9px] tracking-[1.5px]">
             DEMO PRODUCT
           </span>

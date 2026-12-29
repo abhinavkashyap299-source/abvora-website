@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, products } from "@/data/products";
 
@@ -93,12 +94,14 @@ export default function Home() {
                 aria-label={`Explore ${category.name}`}
                 className="group w-full max-w-2xl rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c]"
               >
-                <div className="relative h-[310px] overflow-hidden bg-[#d8d2c5] sm:h-[350px]">
-                  <div
-                    role="img"
-                    aria-label={`${category.name} collection`}
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url('${category.image}')` }}
+                <div className="relative h-[310px] overflow-hidden bg-[#f8f6f1] sm:h-[350px]">
+                  <Image
+                    src={category.image}
+                    alt={`${category.name} collection`}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 672px) 100vw, 672px"
+                    className="object-contain object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
                   <span className="absolute left-5 top-5 text-xs tracking-widest text-white">
@@ -141,13 +144,15 @@ export default function Home() {
               <Link
                 href={`/products/${product.slug}`}
                 aria-label={`View ${product.name}`}
-                className="relative block h-[320px] overflow-hidden bg-[#eeece5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c] sm:h-[360px]"
+                className="relative block h-[320px] overflow-hidden bg-[#f8f6f1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c] sm:h-[360px]"
               >
-                <div
-                  role="img"
-                  aria-label={product.name}
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{ backgroundImage: `url('${product.image}')` }}
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  unoptimized
+                  sizes="(max-width: 576px) 100vw, 576px"
+                  className="object-contain object-top transition-transform duration-700 group-hover:scale-105"
                 />
               </Link>
               <div className="flex items-start justify-between gap-3 py-5">
