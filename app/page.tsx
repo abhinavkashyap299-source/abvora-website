@@ -6,6 +6,7 @@ import {
   categoryCollectionHref,
   categoryPills,
   classCollectionHref,
+  classSubCategories,
   designStyles,
   niceClassGroups,
   spaceCollectionHref,
@@ -122,7 +123,9 @@ export default function Home() {
                     {group.description}
                   </p>
                   <p className="mt-3 text-[10px] leading-5 text-[#5f5e56]">
-                    {group.subCategories.join(" · ")}
+                    {classSubCategories(group)
+                      .map((item) => item.title)
+                      .join(" · ")}
                   </p>
                   <p className="mt-4 text-[9px] font-semibold tracking-[1.5px] text-[#a1804c]">
                     EXPLORE CLASS <span aria-hidden="true">→</span>

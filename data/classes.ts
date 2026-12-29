@@ -1,12 +1,23 @@
 export type NiceClass = 18 | 20 | 21 | 25 | 35;
 
+export type ClassSubCategory = {
+  title: string;
+  category: string;
+  image: string;
+};
+
+export type ClassItemGroup = {
+  title: string;
+  items: readonly ClassSubCategory[];
+};
+
 export type NiceClassGroup = {
   niceClass: NiceClass;
   name: string;
   department: string;
   description: string;
   image: string;
-  subCategories: readonly string[];
+  groups: readonly ClassItemGroup[];
 };
 
 const categoryImage = (filename: string) =>
@@ -19,11 +30,30 @@ export const niceClassGroups = [
     department: "Apparel",
     description: "Comfort-led pieces for daily wear and easy dressing.",
     image: categoryImage("class-25-apparel"),
-    subCategories: [
-      "Polo T-Shirts",
-      "Casual T-Shirts",
-      "Men's Apparel",
-      "Everyday Basics",
+    groups: [
+      {
+        title: "Clothes",
+        items: [
+          { title: "Men's Clothing", category: "Men's Clothing", image: categoryImage("class-25-apparel") },
+          { title: "Women's Clothing", category: "Women's Clothing", image: categoryImage("class-25-apparel") },
+          { title: "Kids Wear", category: "Kids Wear", image: categoryImage("class-25-apparel") },
+        ],
+      },
+      {
+        title: "Shoes",
+        items: [
+          { title: "Men's Shoes", category: "Men's Shoes", image: categoryImage("class-25-apparel") },
+          { title: "Women's Shoes", category: "Women's Shoes", image: categoryImage("class-25-apparel") },
+          { title: "Kids Shoes", category: "Kids Shoes", image: categoryImage("class-25-apparel") },
+        ],
+      },
+      {
+        title: "Headwear & Everyday Basics",
+        items: [
+          { title: "Caps & Hats", category: "Caps & Hats", image: categoryImage("class-25-apparel") },
+          { title: "Everyday Essentials", category: "Everyday Essentials", image: categoryImage("class-25-apparel") },
+        ],
+      },
     ],
   },
   {
@@ -32,11 +62,21 @@ export const niceClassGroups = [
     department: "Bags & Carry",
     description: "Useful carry pieces for commutes, trips, and daily plans.",
     image: categoryImage("class-18-bags"),
-    subCategories: [
-      "Tote Bags",
-      "Backpacks",
-      "Travel Pouches",
-      "Wallets & Organizers",
+    groups: [
+      {
+        title: "Bags & Travel",
+        items: [
+          { title: "Tote Bags", category: "Tote Bags", image: categoryImage("class-18-bags") },
+          { title: "Backpacks", category: "Backpacks", image: categoryImage("class-18-bags") },
+          { title: "Travel Pouches", category: "Travel Pouches", image: categoryImage("class-18-bags") },
+        ],
+      },
+      {
+        title: "Everyday Carry",
+        items: [
+          { title: "Wallets & Organizers", category: "Wallets & Organizers", image: categoryImage("class-18-bags") },
+        ],
+      },
     ],
   },
   {
@@ -45,12 +85,22 @@ export const niceClassGroups = [
     department: "Home Decor",
     description: "Considered accents for living spaces and entryways.",
     image: categoryImage("class-20-decor"),
-    subCategories: [
-      "Wall Decor & Key Holders",
-      "Mirrors",
-      "Photo Frames",
-      "Cushions & Covers",
-      "Accent Furniture",
+    groups: [
+      {
+        title: "Wall & Entryway",
+        items: [
+          { title: "Wall Decor & Key Holders", category: "Wall Decor & Key Holders", image: categoryImage("class-20-decor") },
+          { title: "Mirrors", category: "Mirrors", image: categoryImage("class-20-decor") },
+          { title: "Photo Frames", category: "Photo Frames", image: categoryImage("class-20-decor") },
+        ],
+      },
+      {
+        title: "Furnishings & Furniture",
+        items: [
+          { title: "Cushions & Covers", category: "Cushions & Covers", image: categoryImage("class-20-decor") },
+          { title: "Accent Furniture", category: "Accent Furniture", image: categoryImage("class-20-decor") },
+        ],
+      },
     ],
   },
   {
@@ -59,12 +109,22 @@ export const niceClassGroups = [
     department: "Kitchen & Bath",
     description: "Everyday pieces for serving, storing, and refreshing.",
     image: categoryImage("class-21-kitchen"),
-    subCategories: [
-      "Mugs & Drinkware",
-      "Airtight Jars & Storage",
-      "Trays & Platters",
-      "Vases & Planters",
-      "Bath Accessories & Organisers",
+    groups: [
+      {
+        title: "Kitchen & Dining",
+        items: [
+          { title: "Mugs & Drinkware", category: "Mugs & Drinkware", image: categoryImage("class-21-kitchen") },
+          { title: "Airtight Jars & Storage", category: "Airtight Jars & Storage", image: categoryImage("class-21-kitchen") },
+          { title: "Trays & Platters", category: "Trays & Platters", image: categoryImage("class-21-kitchen") },
+        ],
+      },
+      {
+        title: "Bath & Greenery",
+        items: [
+          { title: "Vases & Planters", category: "Vases & Planters", image: categoryImage("class-21-kitchen") },
+          { title: "Bath Accessories & Organisers", category: "Bath Accessories & Organisers", image: categoryImage("class-21-kitchen") },
+        ],
+      },
     ],
   },
   {
@@ -73,11 +133,21 @@ export const niceClassGroups = [
     department: "Curated Gifting",
     description: "Thoughtful collections for personal and group gifting.",
     image: categoryImage("class-35-gifting"),
-    subCategories: [
-      "Gift Sets",
-      "Festive Hampers",
-      "Curated Collections",
-      "Bulk & Corporate Gifting",
+    groups: [
+      {
+        title: "Gift Collections",
+        items: [
+          { title: "Gift Sets", category: "Gift Sets", image: categoryImage("class-35-gifting") },
+          { title: "Festive Hampers", category: "Festive Hampers", image: categoryImage("class-35-gifting") },
+          { title: "Curated Collections", category: "Curated Collections", image: categoryImage("class-35-gifting") },
+        ],
+      },
+      {
+        title: "Group Gifting",
+        items: [
+          { title: "Bulk & Corporate Gifting", category: "Bulk & Corporate Gifting", image: categoryImage("class-35-gifting") },
+        ],
+      },
     ],
   },
 ] as const satisfies readonly NiceClassGroup[];
@@ -94,7 +164,7 @@ export const categoryPills = [
     label: "Polo T-Shirts",
     niceClass: 25,
     image: categoryImage("class-25-apparel"),
-    matches: ["Polo T-Shirts"],
+    matches: ["Polo T-Shirts", "Men's Clothing"],
   },
   {
     label: "Tote & Travel Bags",
@@ -183,7 +253,14 @@ export const designStyles = [
 ] as const;
 
 export function classCollectionHref(niceClass: NiceClass) {
-  return `/collection?class=${niceClass}#collection-products`;
+  return `/class/${niceClass}`;
+}
+
+export function classCategoryCollectionHref(
+  niceClass: NiceClass,
+  category: string,
+) {
+  return `/collection?class=${niceClass}&category=${encodeURIComponent(category)}#collection-products`;
 }
 
 export function categoryCollectionHref(category: string) {
@@ -202,4 +279,8 @@ export function categoryMatchValues(category: string): readonly string[] {
   return (
     categoryPills.find((pill) => pill.label === category)?.matches ?? [category]
   );
+}
+
+export function classSubCategories(group: NiceClassGroup) {
+  return group.groups.flatMap((itemGroup) => itemGroup.items);
 }

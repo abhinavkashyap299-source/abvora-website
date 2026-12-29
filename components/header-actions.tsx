@@ -11,6 +11,7 @@ import {
   categoryCollectionHref,
   categoryPills,
   classCollectionHref,
+  classSubCategories,
   niceClassGroups,
 } from "@/data/classes";
 
@@ -40,7 +41,9 @@ export function HeaderActions() {
         product.subType,
         ...(Array.isArray(product.space) ? product.space : [product.space]),
         classGroup?.name,
-        ...classGroup?.subCategories ?? [],
+        ...(classGroup
+          ? classSubCategories(classGroup).map((item) => item.title)
+          : []),
         ...product.variants.map((variant) => variant.sku),
       ]
         .filter(Boolean)
@@ -61,7 +64,7 @@ export function HeaderActions() {
         `class ${group.niceClass}`,
         group.name,
         group.department,
-        ...group.subCategories,
+        ...classSubCategories(group).map((item) => item.title),
       ].some((value) => value.toLowerCase().includes(normalizedQuery)),
     );
   }, [query]);

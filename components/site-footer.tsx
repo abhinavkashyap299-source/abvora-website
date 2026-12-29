@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 import {
-  categoryCollectionHref,
+  classCategoryCollectionHref,
   classCollectionHref,
   niceClassGroups,
 } from "@/data/classes";
@@ -36,15 +36,33 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4 space-y-1">
               <li>
-                <Link href={classCollectionHref(group.niceClass)} className={linkClass}>
+                <Link
+                  href={classCollectionHref(group.niceClass)}
+                  className={linkClass}
+                >
                   {group.department}
                 </Link>
               </li>
-              {group.subCategories.map((category) => (
-                <li key={category}>
-                  <Link href={categoryCollectionHref(category)} className={linkClass}>
-                    {category}
-                  </Link>
+              {group.groups.map((itemGroup) => (
+                <li key={itemGroup.title} className="pt-2">
+                  <p className="text-[9px] uppercase tracking-[1px] text-white/40">
+                    {itemGroup.title}
+                  </p>
+                  <ul className="mt-1">
+                    {itemGroup.items.map((item) => (
+                      <li key={item.title}>
+                        <Link
+                          href={classCategoryCollectionHref(
+                            group.niceClass,
+                            item.category,
+                          )}
+                          className={linkClass}
+                        >
+                          {item.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>

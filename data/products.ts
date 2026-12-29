@@ -54,7 +54,7 @@ export const products = [
     categoryLabel: "MEN'S APPAREL",
     niceClass: 25,
     department: "Apparel",
-    subCategory: "Polo T-Shirts",
+    subCategory: "Men's Clothing",
     price: 599,
     mrp: 1299,
     color: "Maroon",

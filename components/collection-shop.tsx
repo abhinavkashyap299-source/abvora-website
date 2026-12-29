@@ -12,6 +12,7 @@ import {
 import {
   categoryMatchValues,
   categoryPills,
+  classSubCategories,
   designStyles,
   niceClassGroups,
 } from "@/data/classes";
@@ -139,7 +140,9 @@ function FiltersPanel({
     label: `Class ${group.niceClass} · ${group.name}`,
   }));
   const categoryOptions = uniqueOptions([
-    ...niceClassGroups.flatMap((group) => group.subCategories),
+    ...niceClassGroups.flatMap((group) =>
+      classSubCategories(group).map((item) => item.title),
+    ),
     ...categoryPills.map((category) => category.label),
   ]);
   const materialOptions = uniqueOptions(
