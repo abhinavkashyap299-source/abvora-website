@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { HeaderActions } from "@/components/header-actions";
 import { MobileMenuDrawer } from "@/components/mobile-menu-drawer";
+import {
+  classCollectionHref,
+  niceClassGroups,
+} from "@/data/classes";
 
 const navigation = [
   { label: "Home", href: "/#home" },
@@ -8,19 +12,6 @@ const navigation = [
   { label: "Men", href: "/collection#collection-products" },
   { label: "Our Story", href: "/#about" },
   { label: "Contact", href: "/contact" },
-];
-
-const shopCategories = [
-  "Collection",
-  "Men",
-  "Decor",
-  "Kitchen & Dining",
-  "Bedding",
-  "Furnishings",
-  "Organisers",
-  "Bath",
-  "Garden",
-  "Gifts",
 ];
 
 function NavigationLinks() {
@@ -69,13 +60,21 @@ export function SiteHeader() {
             className="overflow-x-auto border-t border-[#dedbd2]"
           >
             <ul className="flex w-max min-w-full items-center gap-6 py-3 sm:gap-8">
-              {shopCategories.map((category) => (
-                <li key={category}>
+              <li>
+                <Link
+                  href="/collection#collection-products"
+                  className="whitespace-nowrap text-[9px] font-medium uppercase tracking-[1.2px] text-[#5f5e56] transition-colors hover:text-[#a1804c] focus-visible:outline-2 focus-visible:outline-[#a1804c] sm:text-[10px]"
+                >
+                  All Collection
+                </Link>
+              </li>
+              {niceClassGroups.map((group) => (
+                <li key={group.niceClass}>
                   <Link
-                    href="/collection#collection-products"
+                    href={classCollectionHref(group.niceClass)}
                     className="whitespace-nowrap text-[9px] font-medium uppercase tracking-[1.2px] text-[#5f5e56] transition-colors hover:text-[#a1804c] focus-visible:outline-2 focus-visible:outline-[#a1804c] sm:text-[10px]"
                   >
-                    {category}
+                    {`Class ${group.niceClass} · ${group.name}`}
                   </Link>
                 </li>
               ))}

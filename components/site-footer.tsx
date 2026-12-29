@@ -1,22 +1,18 @@
 import Link from "next/link";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import {
+  categoryCollectionHref,
+  classCollectionHref,
+  niceClassGroups,
+} from "@/data/classes";
 
 const linkClass =
   "block py-1 text-xs text-white/60 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4b47b]";
 
-const footerCategories = [
-  "Home Decor",
-  "Kitchen & Dining",
-  "Bedding & Furnishings",
-  "Bath & Garden",
-  "Men's Apparel",
-  "Gifts",
-];
-
 export function SiteFooter() {
   return (
     <footer className="bg-[#171b17] px-6 py-14 text-white sm:py-16">
-      <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_0.8fr_1fr] lg:gap-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-[1.5fr_repeat(5,minmax(0,1fr))_0.8fr_0.9fr] 2xl:gap-8">
         <div>
           <Link
             href="/"
@@ -30,23 +26,30 @@ export function SiteFooter() {
           <NewsletterSignup />
         </div>
 
-        <nav aria-label="Shop categories">
-          <h2 className="text-[10px] font-medium uppercase tracking-[1.5px]">
-            Categories
-          </h2>
-          <ul className="mt-4 space-y-1">
-            {footerCategories.map((category) => (
-              <li key={category}>
-                <Link
-                  href="/collection#collection-products"
-                  className={linkClass}
-                >
-                  {category}
+        {niceClassGroups.map((group) => (
+          <nav
+            key={group.niceClass}
+            aria-label={`Class ${group.niceClass} ${group.department}`}
+          >
+            <h2 className="text-[10px] font-medium uppercase tracking-[1.5px]">
+              Class {group.niceClass}
+            </h2>
+            <ul className="mt-4 space-y-1">
+              <li>
+                <Link href={classCollectionHref(group.niceClass)} className={linkClass}>
+                  {group.department}
                 </Link>
               </li>
-            ))}
-          </ul>
-        </nav>
+              {group.subCategories.map((category) => (
+                <li key={category}>
+                  <Link href={categoryCollectionHref(category)} className={linkClass}>
+                    {category}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
 
         <nav aria-label="Get in touch">
           <h2 className="text-[10px] font-medium uppercase tracking-[1.5px]">
@@ -61,6 +64,11 @@ export function SiteFooter() {
             <li>
               <Link href="/contact?subject=bulk-gifting" className={linkClass}>
                 Bulk &amp; Gifting
+              </Link>
+            </li>
+            <li>
+              <Link href="/#about" className={linkClass}>
+                Our Story
               </Link>
             </li>
             <li>

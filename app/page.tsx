@@ -2,15 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { products } from "@/data/products";
-
-const categories = [
-  {
-    number: "01",
-    name: "Men's Apparel",
-    description: "A polished cotton essential for everyday casual wear.",
-    image: products[0].image,
-  },
-];
+import {
+  categoryCollectionHref,
+  categoryPills,
+  classCollectionHref,
+  designStyles,
+  niceClassGroups,
+  spaceCollectionHref,
+  spaceCollections,
+  styleCollectionHref,
+} from "@/data/classes";
 
 export default function Home() {
   return (
@@ -84,47 +85,98 @@ export default function Home() {
           <div className="mb-10 flex flex-wrap items-end justify-between gap-5 sm:mb-12">
             <div>
               <p className="text-[10px] tracking-[4px] text-[#a1804c]">
-                EXPLORE OUR WORLD
+                SHOP BY CLASS / DEPARTMENT
               </p>
               <h2 className="mt-3 text-3xl font-light sm:text-4xl">
-                Shop by Category
+                Five ways to explore ABVORA
               </h2>
             </div>
             <p className="max-w-xs text-sm leading-6 text-[#77766f]">
-              Discover essentials made to complement your lifestyle.
+              Explore everyday apparel, carry pieces, home accents, kitchen
+              essentials, and curated gifting.
             </p>
           </div>
-          <div className="grid justify-items-center">
-            {categories.map((category) => (
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+            {niceClassGroups.map((group) => (
               <Link
-                href="/collection"
-                key={category.number}
-                aria-label={`Explore ${category.name}`}
-                className="group w-full max-w-2xl rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c]"
+                href={classCollectionHref(group.niceClass)}
+                key={group.niceClass}
+                className="group overflow-hidden border border-[#dedbd2] bg-[#f8f6f1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c]"
               >
-                <div className="relative h-[310px] overflow-hidden bg-[#f8f6f1] sm:h-[350px]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#f8f6f1]">
                   <Image
-                    src={category.image}
-                    alt={`${category.name} collection`}
+                    src={group.image}
+                    alt={`${group.name} category illustration`}
                     fill
                     unoptimized
-                    sizes="(max-width: 672px) 100vw, 672px"
-                    className="object-contain object-top transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 50vw, 20vw"
+                    className="object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
-                  <span className="absolute left-5 top-5 text-xs tracking-widest text-white">
-                    {category.number}
+                  <span className="absolute left-3 top-3 bg-white/90 px-2.5 py-1.5 text-[9px] font-medium tracking-[1px]">
+                    CLASS {group.niceClass}
                   </span>
-                  <div className="absolute bottom-7 left-6 text-white">
-                    <h3 className="text-2xl font-medium">{category.name}</h3>
-                    <p className="mt-2 text-xs text-white/85">
-                      {category.description}
-                    </p>
-                    <p className="mt-5 text-[10px] tracking-[2px]">
-                      EXPLORE <span aria-hidden="true">→</span>
-                    </p>
-                  </div>
                 </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-medium">{group.name}</h3>
+                  <p className="mt-2 min-h-10 text-xs leading-5 text-[#77766f]">
+                    {group.description}
+                  </p>
+                  <p className="mt-3 text-[10px] leading-5 text-[#5f5e56]">
+                    {group.subCategories.join(" · ")}
+                  </p>
+                  <p className="mt-4 text-[9px] font-semibold tracking-[1.5px] text-[#a1804c]">
+                    EXPLORE CLASS <span aria-hidden="true">→</span>
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f8f6f1] px-5 py-14 sm:px-10 sm:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] tracking-[3px] text-[#a1804c]">
+                FIND YOUR EVERYDAY EDIT
+              </p>
+              <h2 className="mt-2 text-2xl font-light sm:text-3xl">
+                Explore Categories
+              </h2>
+            </div>
+            <Link
+              href="/collection#collection-products"
+              className="text-[10px] font-medium uppercase tracking-[1.2px] text-[#a1804c] underline underline-offset-4"
+            >
+              All Collection
+            </Link>
+          </div>
+          <div className="mt-6 flex gap-4 overflow-x-auto pb-3">
+            {categoryPills.map((category) => (
+              <Link
+                key={category.label}
+                href={categoryCollectionHref(category.label)}
+                className="group w-36 shrink-0 border border-[#dedbd2] bg-white p-3 transition-colors hover:border-[#a1804c] sm:w-40"
+              >
+                <div className="relative aspect-square bg-[#f8f6f1]">
+                  <Image
+                    src={category.image}
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="160px"
+                    className="object-contain transition-transform group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-3 text-xs font-medium leading-5">
+                  {category.label}
+                </p>
+                {"niceClass" in category && category.niceClass && (
+                  <p className="mt-1 text-[9px] tracking-[1px] text-[#77766f]">
+                    CLASS {category.niceClass}
+                  </p>
+                )}
               </Link>
             ))}
           </div>
@@ -137,13 +189,13 @@ export default function Home() {
       >
         <div className="mb-10 text-center sm:mb-12">
           <p className="text-[10px] tracking-[4px] text-[#a1804c]">
-            THE COLLECTION
+            FEATURED LIVE COLLECTION
           </p>
           <h2 className="mt-3 text-3xl font-light sm:text-4xl">
-            The ABVORA Collection
+            Available ABVORA Essentials
           </h2>
           <p className="mt-4 text-sm text-[#77766f]">
-            Thoughtful essentials for everyday living.
+            Explore the products currently listed in the ABVORA catalog.
           </p>
         </div>
         <div
@@ -154,6 +206,54 @@ export default function Home() {
           {products.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
+        </div>
+      </section>
+
+      <section className="bg-[#eeece5] px-5 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-[10px] tracking-[3px] text-[#a1804c]">
+            AROUND YOUR HOME &amp; DAY
+          </p>
+          <h2 className="mt-3 text-3xl font-light sm:text-4xl">
+            Shop by Space
+          </h2>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {spaceCollections.map((space) => (
+              <Link
+                key={space.space}
+                href={spaceCollectionHref(space.space)}
+                className="group relative flex min-h-40 items-end overflow-hidden bg-[#f8f6f1] p-5"
+              >
+                <Image
+                  src={space.image}
+                  alt=""
+                  fill
+                  unoptimized
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-contain opacity-75 transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="relative z-10 bg-[#f8f6f1]/90 px-3 py-2 text-sm font-medium">
+                  {space.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-10 border-t border-[#dedbd2] pt-7">
+            <h3 className="text-[10px] font-medium uppercase tracking-[1.5px]">
+              Design Style
+            </h3>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {designStyles.map((style) => (
+                <Link
+                  key={style}
+                  href={styleCollectionHref(style)}
+                  className="border border-[#c9c4b8] bg-[#f8f6f1] px-4 py-2 text-xs transition-colors hover:border-[#a1804c] hover:text-[#8b6c3e]"
+                >
+                  {style}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

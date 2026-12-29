@@ -7,6 +7,12 @@ import { useWishlist } from "@/components/wishlist-provider";
 import { AccountIcon, HeartIcon, SearchIcon } from "@/components/store-icons";
 import { CartIndicator } from "@/components/cart-indicator";
 import { catalogProducts } from "@/data/products";
+import {
+  categoryCollectionHref,
+  categoryPills,
+  classCollectionHref,
+  niceClassGroups,
+} from "@/data/classes";
 
 export function HeaderActions() {
   const { slugs } = useWishlist();
@@ -21,13 +27,20 @@ export function HeaderActions() {
     }
 
     return catalogProducts.filter((product) => {
+      const classGroup = niceClassGroups.find(
+        (group) => group.niceClass === product.niceClass,
+      );
       const searchableText = [
         product.name,
         product.category,
+        product.department,
+        product.subCategory,
         product.color,
         product.material,
         product.subType,
         ...(Array.isArray(product.space) ? product.space : [product.space]),
+        classGroup?.name,
+        ...classGroup?.subCategories ?? [],
         ...product.variants.map((variant) => variant.sku),
       ]
         .filter(Boolean)
@@ -36,6 +49,33 @@ export function HeaderActions() {
 
       return searchableText.includes(normalizedQuery);
     });
+  }, [query]);
+  const classResults = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    if (!normalizedQuery) {
+      return [];
+    }
+
+    return niceClassGroups.filter((group) =>
+      [
+        `class ${group.niceClass}`,
+        group.name,
+        group.department,
+        ...group.subCategories,
+      ].some((value) => value.toLowerCase().includes(normalizedQuery)),
+    );
+  }, [query]);
+  const categoryResults = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    if (!normalizedQuery) {
+      return [];
+    }
+
+    return categoryPills.filter((category) =>
+      [category.label, ...category.matches].some((value) =>
+        value.toLowerCase().includes(normalizedQuery),
+      ),
+    );
   }, [query]);
 
   useEffect(() => {
@@ -135,8 +175,44 @@ export function HeaderActions() {
               />
             </label>
             <p className="mt-5 text-[10px] uppercase tracking-[1.5px] text-[#77766f]">
-              {query.trim() ? `${results.length} results` : "Collection"}
+              {query.trim()
+                ? `${results.length + classResults.length + categoryResults.length} results`
+                : "Explore products and classes"}
             </p>
+            {query.trim() && (classResults.length > 0 || categoryResults.length > 0) && (
+              <div className="mt-4">
+                <p className="text-[9px] font-medium uppercase tracking-[1.2px] text-[#77766f]">
+                  Classes &amp; categories
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {classResults.map((group) => (
+                    <Link
+                      key={group.niceClass}
+                      href={classCollectionHref(group.niceClass)}
+                      onClick={closeSearch}
+                      className="border border-[#dedbd2] px-3 py-2 text-xs hover:border-[#a1804c]"
+                    >
+                      Class {group.niceClass} · {group.name}
+                    </Link>
+                  ))}
+                  {categoryResults.map((category) => (
+                    <Link
+                      key={category.label}
+                      href={categoryCollectionHref(category.label)}
+                      onClick={closeSearch}
+                      className="border border-[#dedbd2] px-3 py-2 text-xs hover:border-[#a1804c]"
+                    >
+                      {category.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+            {results.length > 0 && (
+              <p className="mt-5 text-[9px] font-medium uppercase tracking-[1.2px] text-[#77766f]">
+                Products
+              </p>
+            )}
             <div className="mt-3 divide-y divide-[#dedbd2]">
               {results.map((product) => (
                 <Link
@@ -166,9 +242,11 @@ export function HeaderActions() {
                   </span>
                 </Link>
               ))}
-              {results.length === 0 && (
+              {results.length === 0 &&
+                classResults.length === 0 &&
+                categoryResults.length === 0 && (
                 <p className="py-8 text-sm text-[#77766f]">
-                  No products match that search. Try another term.
+                  No ABVORA products or categories match that search.
                 </p>
               )}
             </div>

@@ -1,8 +1,13 @@
+import type { NiceClass } from "@/data/classes";
+
 export type Product = {
   slug: string;
   name: string;
   category: string;
   categoryLabel: string;
+  niceClass?: NiceClass;
+  department?: string;
+  subCategory?: string;
   price: number;
   mrp: number;
   color: string;
@@ -31,6 +36,7 @@ export type Product = {
   dispatchTimeline?: string;
   deliveryTimeline?: string;
   qualityCheck?: string;
+  availability?: "available" | "coming-soon";
   gender?: string;
   sleeve?: string;
   fabric?: string;
@@ -46,6 +52,9 @@ export const products = [
     name: "Men's Cotton Polo T-Shirt",
     category: "Men's Apparel",
     categoryLabel: "MEN'S APPAREL",
+    niceClass: 25,
+    department: "Apparel",
+    subCategory: "Polo T-Shirts",
     price: 599,
     mrp: 1299,
     color: "Maroon",
@@ -62,6 +71,9 @@ export const products = [
     image: "/images/mens-cotton-polo-maroon.webp",
     material: "Cotton",
     subType: "Polo T-Shirt",
+    space: "Everyday Wardrobe",
+    designStyle: "Everyday Essentials",
+    availability: "available",
     shortDescription:
       "A maroon cotton polo with a collared neck and half sleeves for comfortable everyday casual wear.",
     description:
