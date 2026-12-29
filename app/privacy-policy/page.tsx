@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
   return (
     <PolicyPage
       title="Privacy Policy"
-      introduction="This policy explains what information may be handled when you visit ABVORA, use the sample shopping bag, or contact the business."
+      introduction="This policy explains what information may be handled when you visit ABVORA, use the shopping bag or wishlist, or contact the business."
     >
       <section>
         <h2 className="text-lg font-medium text-[#20251f]">
@@ -44,8 +44,9 @@ export default function PrivacyPolicyPage() {
         </h2>
         <ul className="mt-2 list-disc space-y-2 pl-5">
           <li>
-            The sample shopping bag is stored in your browser&apos;s local
-            storage. It is not an account and is not synced between devices.
+            The shopping bag and wishlist are stored in your browser&apos;s
+            local storage. They are not accounts and are not synced between
+            devices.
           </li>
           <li>
             The checkout page is a preview. Information typed into its fields
@@ -56,9 +57,13 @@ export default function PrivacyPolicyPage() {
             receive the contact information and message you choose to provide.
           </li>
           <li>
-            Product and category images are requested from Unsplash. Your
-            browser may share ordinary request information with that provider
-            when loading those images.
+            Newsletter signup is a preview. Email addresses entered in that
+            form are not submitted or saved.
+          </li>
+          <li>
+            Product imagery is served from ABVORA&apos;s static website files;
+            the current pages do not request product images from an external
+            image host.
           </li>
         </ul>
       </section>
@@ -81,10 +86,10 @@ export default function PrivacyPolicyPage() {
           4. Storage, sharing, and security
         </h2>
         <p className="mt-2">
-          You can remove the sample shopping bag by clearing this site&apos;s
-          local storage in your browser. The current website has no customer
-          account, order-processing, or payment service. Information sent by
-          email or phone is handled through the relevant communication
+          You can remove your shopping bag and wishlist by clearing this
+          site&apos;s local storage in your browser. The current website has no
+          customer account, order-processing, or payment service. Information
+          sent by email or phone is handled through the relevant communication
           provider. No method of internet transmission or storage can be
           guaranteed completely secure.
         </p>

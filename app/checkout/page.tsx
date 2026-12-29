@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CheckoutPreview } from "@/components/checkout-preview";
 
 export const metadata: Metadata = {
-  title: "Checkout Preview | ABVORA Sample Store",
+  title: "Checkout Preview | ABVORA",
   description:
     "Preview the ABVORA checkout layout. No payment or order submission is enabled.",
 };

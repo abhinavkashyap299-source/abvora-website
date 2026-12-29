@@ -1,3 +1,26 @@
+export type Product = {
+  slug: string;
+  name: string;
+  category: string;
+  categoryLabel: string;
+  price: number;
+  mrp: number;
+  color: string;
+  sizes: readonly string[];
+  variants: readonly { size: string; sku: string }[];
+  image: string;
+  shortDescription: string;
+  description: string;
+  details: readonly string[];
+  gender?: string;
+  sleeve?: string;
+  fabric?: string;
+  occasion?: readonly string[];
+  fit?: string;
+  newArrival?: boolean;
+  recommendedRank?: number;
+};
+
 export const products = [
   {
     slug: "mens-cotton-polo-t-shirt",
@@ -8,6 +31,10 @@ export const products = [
     mrp: 1299,
     color: "Maroon",
     sizes: ["M", "L", "XL"],
+    gender: "Men",
+    sleeve: "Half Sleeve",
+    fabric: "Cotton",
+    occasion: ["Casual"],
     variants: [
       { size: "M", sku: "ATE-PT-MEN-MRN-M-1" },
       { size: "L", sku: "ATE-PT-MEN-MRN-L-1" },
@@ -26,10 +53,11 @@ export const products = [
       "SKU (XL): ATE-PT-MEN-MRN-XL-1",
     ],
   },
-] as const;
+] as const satisfies readonly Product[];
 
-export type Product = (typeof products)[number];
-export type ProductSlug = Product["slug"];
+export type ProductSlug = (typeof products)[number]["slug"];
+export type CatalogProduct = Product & { slug: ProductSlug };
+export const catalogProducts: readonly CatalogProduct[] = products;
 
 export function isProductSlug(value: unknown): value is ProductSlug {
   return (
@@ -38,7 +66,7 @@ export function isProductSlug(value: unknown): value is ProductSlug {
   );
 }
 
-export function getProductBySlug(slug: string): Product | undefined {
+export function getProductBySlug(slug: string): CatalogProduct | undefined {
   return products.find((product) => product.slug === slug);
 }
 

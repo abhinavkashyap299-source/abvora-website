@@ -28,8 +28,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${product.name} | ABVORA Sample Store`,
-    description: `${product.shortDescription} Sample listing for storefront preview only.`,
+    title: `${product.name} | ABVORA`,
+    description: product.shortDescription,
   };
 }
 
@@ -41,6 +41,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
+  const discount =
+    product.mrp > product.price
+      ? Math.round(((product.mrp - product.price) / product.mrp) * 100)
+      : 0;
+
   return (
     <main className="mx-auto min-h-[65vh] w-full max-w-7xl px-5 py-10 sm:px-10 sm:py-16">
       <nav aria-label="Breadcrumb" className="mb-8 text-xs text-[#77766f]">
@@ -48,7 +53,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           Home
         </Link>
         <span aria-hidden="true" className="mx-2">/</span>
-        <Link href="/#products" className="hover:text-[#a1804c]">
+        <Link href="/collection" className="hover:text-[#a1804c]">
           Collection
         </Link>
         <span aria-hidden="true" className="mx-2">/</span>
@@ -62,11 +67,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             alt={product.name}
             fill
             unoptimized
+            loading="eager"
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-contain object-top"
           />
           <span className="absolute left-4 top-4 bg-[#f8f6f1] px-3 py-2 text-[9px] tracking-[1.5px]">
-            DEMO PRODUCT
+            {product.categoryLabel}
           </span>
         </div>
 
@@ -77,19 +83,24 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <h1 className="mt-4 text-3xl font-light leading-tight sm:text-5xl">
             {product.name}
           </h1>
-          <p className="mt-5 text-lg font-medium">
-            {formatPrice(product.price)}{" "}
-            <span className="text-xs font-normal text-[#77766f]">
-              sample INR price
+          <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-lg font-medium">{formatPrice(product.price)}</span>
+            <span className="text-sm text-[#77766f] line-through">
+              {formatPrice(product.mrp)}
             </span>
-          </p>
+            {discount > 0 && (
+              <span className="text-xs font-medium text-[#a1804c]">
+                {discount}% off
+              </span>
+            )}
+          </div>
           <p className="mt-6 text-sm leading-7 text-[#77766f]">
             {product.description}
           </p>
 
           <div className="mt-7 border-y border-[#dedbd2] py-6">
             <h2 className="text-xs font-semibold tracking-[1.5px]">
-              PRODUCT PREVIEW
+              PRODUCT DETAILS
             </h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[#77766f]">
               {product.details.map((detail) => (
@@ -101,12 +112,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </ul>
           </div>
 
-          <AddToCartButton slug={product.slug} />
-          <p className="mt-6 text-xs leading-5 text-[#77766f]">
-            This sample listing is not an offer for sale. Final product
-            information, price, availability and delivery terms are not yet
-            confirmed.
-          </p>
+          <AddToCartButton slug={product.slug} sizes={product.sizes} />
         </div>
       </div>
     </main>

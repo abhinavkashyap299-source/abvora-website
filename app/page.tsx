@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice, products } from "@/data/products";
+import { ProductCard } from "@/components/product-card";
+import { products } from "@/data/products";
 
 const categories = [
   {
@@ -8,7 +9,6 @@ const categories = [
     name: "Men's Apparel",
     description: "A polished cotton essential for everyday casual wear.",
     image: products[0].image,
-    productSlug: products[0].slug,
   },
 ];
 
@@ -17,16 +17,24 @@ export default function Home() {
     <main className="min-h-screen bg-[#f8f6f1] text-[#20251f]">
       <section
         id="home"
-        className="relative flex min-h-[540px] scroll-mt-24 items-center overflow-hidden bg-[#ded8cc] sm:min-h-[640px] lg:min-h-[680px]"
+        className="relative flex min-h-[540px] scroll-mt-24 items-center overflow-hidden bg-[#e6e1d7] sm:min-h-[640px] lg:min-h-[680px]"
       >
         <div
-          role="img"
-          aria-label="Warm, considered living room interior"
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg, rgba(20,24,20,.78), rgba(20,24,20,.12)), url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90')",
-          }}
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#e6e1d7]"
+        />
+        <Image
+          src={products[0].image}
+          alt="Model wearing the ABVORA maroon cotton polo"
+          fill
+          unoptimized
+          loading="eager"
+          sizes="100vw"
+          className="object-contain object-right"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#20251f]/85 via-[#20251f]/60 to-transparent"
         />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 text-white sm:px-12">
           <p className="mb-5 text-[10px] tracking-[3px] text-[#e2c18a] sm:mb-6 sm:text-xs sm:tracking-[4px]">
@@ -89,7 +97,7 @@ export default function Home() {
           <div className="grid justify-items-center">
             {categories.map((category) => (
               <Link
-                href={`/products/${category.productSlug}`}
+                href="/collection"
                 key={category.number}
                 aria-label={`Explore ${category.name}`}
                 className="group w-full max-w-2xl rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c]"
@@ -138,53 +146,13 @@ export default function Home() {
             Thoughtful essentials for everyday living.
           </p>
         </div>
-        <div className="grid justify-items-center gap-7">
+        <div
+          className={`grid justify-items-center gap-7 ${
+            products.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : ""
+          }`}
+        >
           {products.map((product) => (
-            <article key={product.slug} className="group w-full max-w-xl">
-              <Link
-                href={`/products/${product.slug}`}
-                aria-label={`View ${product.name}`}
-                className="relative block h-[320px] overflow-hidden bg-[#f8f6f1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c] sm:h-[360px]"
-              >
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 576px) 100vw, 576px"
-                  className="object-contain object-top transition-transform duration-700 group-hover:scale-105"
-                />
-              </Link>
-              <div className="flex items-start justify-between gap-3 py-5">
-                <div>
-                  <p className="text-[9px] tracking-[2px] text-[#a1804c]">
-                    {product.categoryLabel}
-                  </p>
-                  <h3 className="mt-2 text-lg font-medium">
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="hover:text-[#a1804c]"
-                    >
-                      {product.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 text-xs text-[#77766f]">
-                    <span className="font-medium text-[#20251f]">
-                      {formatPrice(product.price)}
-                    </span>
-                    <span className="ml-2 line-through">
-                      {formatPrice(product.mrp)}
-                    </span>
-                  </p>
-                </div>
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="shrink-0 border-b border-[#a1804c] pb-1 text-[9px] font-medium tracking-[1px] transition-colors hover:text-[#a1804c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a1804c] sm:text-[10px]"
-                >
-                  VIEW DETAILS
-                </Link>
-              </div>
-            </article>
+            <ProductCard key={product.slug} product={product} />
           ))}
         </div>
       </section>

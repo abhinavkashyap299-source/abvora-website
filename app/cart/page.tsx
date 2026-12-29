@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { CartContents } from "@/components/cart-contents";
 
 export const metadata: Metadata = {
-  title: "Shopping Bag | ABVORA Sample Store",
-  description: "Review sample products in the ABVORA local demo shopping bag.",
+  title: "Shopping Bag | ABVORA",
+  description: "Review the products saved in your ABVORA shopping bag.",
 };
 
 export default function CartPage() {
@@ -14,8 +14,8 @@ export default function CartPage() {
       </p>
       <h1 className="mt-3 text-3xl font-light sm:text-4xl">Shopping bag</h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-[#77766f]">
-        Local demo cart using sample products and INR prices. Your cart stays
-        in this browser only.
+        Your bag is saved in this browser. Checkout is a preview only and does
+        not place orders.
       </p>
       <div className="mt-10">
         <CartContents />

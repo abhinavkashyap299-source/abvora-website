@@ -9,13 +9,14 @@ import {
   type ReactNode,
 } from "react";
 import {
+  catalogProducts,
   isProductSlug,
-  products,
   type ProductSlug,
 } from "@/data/products";
 
-type CartItem = {
+export type CartItem = {
   slug: ProductSlug;
+  size?: string;
   quantity: number;
 };
 
@@ -24,9 +25,9 @@ type CartContextValue = {
   isReady: boolean;
   itemCount: number;
   subtotal: number;
-  addItem: (slug: ProductSlug) => void;
-  setQuantity: (slug: ProductSlug, quantity: number) => void;
-  removeItem: (slug: ProductSlug) => void;
+  addItem: (slug: ProductSlug, size?: string) => void;
+  setQuantity: (slug: ProductSlug, size: string | undefined, quantity: number) => void;
+  removeItem: (slug: ProductSlug, size?: string) => void;
   clearCart: () => void;
 };
 
@@ -54,12 +55,19 @@ function isCartItem(value: unknown): value is CartItem {
     return false;
   }
 
+  const product = catalogProducts.find((entry) => entry.slug === value.slug);
+  const size = "size" in value ? value.size : undefined;
+
   return (
     isProductSlug(value.slug) &&
+    product !== undefined &&
     typeof value.quantity === "number" &&
     Number.isInteger(value.quantity) &&
     value.quantity > 0 &&
-    value.quantity <= MAX_QUANTITY
+    value.quantity <= MAX_QUANTITY &&
+    (size === undefined ||
+      (typeof size === "string" &&
+        product.sizes.some((availableSize) => availableSize === size)))
   );
 }
 
@@ -151,14 +159,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [snapshot.serialized],
   );
 
-  const addItem = useCallback((slug: ProductSlug) => {
+  const addItem = useCallback((slug: ProductSlug, size?: string) => {
     const currentItems = parseCart(getSnapshot().serialized);
-    const existingItem = currentItems.find((item) => item.slug === slug);
+    const existingItem = currentItems.find(
+      (item) => item.slug === slug && item.size === size,
+    );
 
     if (existingItem) {
       saveCart(
         currentItems.map((item) =>
-          item.slug === slug
+          item.slug === slug && item.size === size
             ? { ...item, quantity: Math.min(item.quantity + 1, MAX_QUANTITY) }
             : item,
         ),
@@ -166,20 +176,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    saveCart([...currentItems, { slug, quantity: 1 }]);
+    saveCart([
+      ...currentItems,
+      { slug, ...(size ? { size } : {}), quantity: 1 },
+    ]);
   }, []);
 
   const setQuantity = useCallback(
-    (slug: ProductSlug, quantity: number) => {
+    (slug: ProductSlug, size: string | undefined, quantity: number) => {
       const currentItems = parseCart(getSnapshot().serialized);
       if (quantity <= 0) {
-        saveCart(currentItems.filter((item) => item.slug !== slug));
+        saveCart(
+          currentItems.filter(
+            (item) => item.slug !== slug || item.size !== size,
+          ),
+        );
         return;
       }
 
       saveCart(
         currentItems.map((item) =>
-          item.slug === slug
+          item.slug === slug && item.size === size
             ? { ...item, quantity: Math.min(quantity, MAX_QUANTITY) }
             : item,
         ),
@@ -188,15 +205,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const removeItem = useCallback((slug: ProductSlug) => {
+  const removeItem = useCallback((slug: ProductSlug, size?: string) => {
     const currentItems = parseCart(getSnapshot().serialized);
-    saveCart(currentItems.filter((item) => item.slug !== slug));
+    saveCart(
+      currentItems.filter(
+        (item) => item.slug !== slug || item.size !== size,
+      ),
+    );
   }, []);
 
   const clearCart = useCallback(() => saveCart([]), []);
   const itemCount = items.reduce((total, item) => total + item.quantity, 0);
   const subtotal = items.reduce((total, item) => {
-    const product = products.find((entry) => entry.slug === item.slug);
+    const product = catalogProducts.find((entry) => entry.slug === item.slug);
     return total + (product ? product.price * item.quantity : 0);
   }, 0);
 

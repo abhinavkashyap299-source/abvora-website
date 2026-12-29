@@ -27,12 +27,12 @@ export function CheckoutPreview() {
   if (items.length === 0) {
     return (
       <div className="border-y border-[#dedbd2] py-14 text-center">
-        <p className="text-lg">Add a sample item before previewing checkout.</p>
+        <p className="text-lg">Add an item before previewing checkout.</p>
         <Link
-          href="/#products"
+          href="/collection"
           className="mt-7 inline-flex min-h-12 items-center bg-[#20251f] px-7 text-[10px] font-semibold tracking-[2px] text-white transition-colors hover:bg-[#343b33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a1804c]"
         >
-          EXPLORE COLLECTION
+          SHOP COLLECTION
         </Link>
       </div>
     );
@@ -47,7 +47,7 @@ export function CheckoutPreview() {
       >
         <div className="border border-[#dedbd2] bg-white/40 p-5 sm:p-7">
           <p className="text-[10px] tracking-[2px] text-[#a1804c]">
-            SAMPLE CHECKOUT
+            CHECKOUT PREVIEW
           </p>
           <h2 className="mt-2 text-xl font-medium">Delivery details</h2>
           <p className="mt-2 text-sm leading-6 text-[#77766f]">
@@ -146,7 +146,7 @@ export function CheckoutPreview() {
       </form>
 
       <aside className="h-fit border border-[#dedbd2] bg-white/40 p-6">
-        <h2 className="text-lg font-medium">Sample order summary</h2>
+        <h2 className="text-lg font-medium">Order summary preview</h2>
         <ul className="mt-5 space-y-4">
           {items.map((item) => {
             const product = getProductBySlug(item.slug);
@@ -156,11 +156,12 @@ export function CheckoutPreview() {
 
             return (
               <li
-                key={item.slug}
+                key={`${item.slug}:${item.size ?? "one-size"}`}
                 className="flex justify-between gap-4 text-sm"
               >
                 <span className="text-[#77766f]">
-                  {product.name} × {item.quantity}
+                  {product.name}
+                  {item.size ? ` · Size ${item.size}` : ""} × {item.quantity}
                 </span>
                 <span className="shrink-0">
                   {formatPrice(product.price * item.quantity)}
@@ -170,7 +171,7 @@ export function CheckoutPreview() {
           })}
         </ul>
         <div className="mt-5 flex justify-between border-t border-[#dedbd2] pt-4 text-sm font-medium">
-          <span>Sample subtotal ({itemCount} items)</span>
+          <span>Subtotal preview ({itemCount} items)</span>
           <span>{formatPrice(subtotal)}</span>
         </div>
         <p className="mt-4 text-xs leading-5 text-[#77766f]">
