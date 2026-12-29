@@ -4,27 +4,10 @@ import { formatPrice, products } from "@/data/products";
 const categories = [
   {
     number: "01",
-    name: "Kitchen & Dining",
-    description: "Thoughtful essentials for everyday living.",
-    image:
-      "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85",
-    productSlug: "everyday-stoneware-set",
-  },
-  {
-    number: "02",
-    name: "Home & Living",
-    description: "Bring elegance into your everyday spaces.",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
-    productSlug: "soft-weave-cushion-cover",
-  },
-  {
-    number: "03",
-    name: "Personal Care",
-    description: "Simple essentials for daily self-care.",
-    image:
-      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
-    productSlug: "daily-care-ritual-set",
+    name: "Men's Apparel",
+    description: "A polished cotton essential for everyday casual wear.",
+    image: products[0].image,
+    productSlug: products[0].slug,
   },
 ];
 
@@ -102,13 +85,13 @@ export default function Home() {
               Discover essentials made to complement your lifestyle.
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          <div className="grid justify-items-center">
             {categories.map((category) => (
               <Link
                 href={`/products/${category.productSlug}`}
                 key={category.number}
                 aria-label={`Explore ${category.name}`}
-                className="group rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c]"
+                className="group w-full max-w-2xl rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a1804c]"
               >
                 <div className="relative h-[310px] overflow-hidden bg-[#d8d2c5] sm:h-[350px]">
                   <div
@@ -143,18 +126,18 @@ export default function Home() {
       >
         <div className="mb-10 text-center sm:mb-12">
           <p className="text-[10px] tracking-[4px] text-[#a1804c]">
-            THE PREVIEW COLLECTION
+            THE COLLECTION
           </p>
           <h2 className="mt-3 text-3xl font-light sm:text-4xl">
             The ABVORA Collection
           </h2>
           <p className="mt-4 text-sm text-[#77766f]">
-            Sample products and prices for storefront preview only.
+            Thoughtful essentials for everyday living.
           </p>
         </div>
-        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid justify-items-center gap-7">
           {products.map((product) => (
-            <article key={product.slug} className="group">
+            <article key={product.slug} className="group w-full max-w-xl">
               <Link
                 href={`/products/${product.slug}`}
                 aria-label={`View ${product.name}`}
@@ -166,9 +149,6 @@ export default function Home() {
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url('${product.image}')` }}
                 />
-                <span className="absolute left-4 top-4 bg-[#f8f6f1] px-3 py-2 text-[9px] tracking-widest">
-                  SAMPLE
-                </span>
               </Link>
               <div className="flex items-start justify-between gap-3 py-5">
                 <div>
@@ -184,7 +164,12 @@ export default function Home() {
                     </Link>
                   </h3>
                   <p className="mt-1 text-xs text-[#77766f]">
-                    {formatPrice(product.price)} · sample INR price
+                    <span className="font-medium text-[#20251f]">
+                      {formatPrice(product.price)}
+                    </span>
+                    <span className="ml-2 line-through">
+                      {formatPrice(product.mrp)}
+                    </span>
                   </p>
                 </div>
                 <Link
@@ -197,10 +182,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="mt-5 text-center text-xs text-[#77766f]">
-          Prices and product specifications are illustrative, not offers for
-          sale.
-        </p>
       </section>
 
       <section
